@@ -8,3 +8,7 @@ global-scripts:
     js/script.js: {}
   dependencies:
     - core/drupal.dialog
+    - core/jquery
+    - core/drupal
+    - core/drupalSettings
+    - core/once
