@@ -2,20 +2,21 @@
     Drupal.behaviors.myfeature = {
         attach(context) {
 
-            $( "a" ).on( "click", function() {
+            /**
+             //Alternative way of getting the slide id
+             // Attach click handler once
+             const $thumbs = $(once('slickThumbClick', '.js-gallery-slick-view .gallery-thumb', context));
+             $thumbs.on('click', function () {
+             window.targetSlideIndex = $(this).data('index'); // use global or shared context
+             console.log('Thumbnail clicked. Index:', window.targetSlideIndex);
+             });
+             **/
+
+            $( ".view-work-main .view-content a" ).on( "click", function() {
                 //i = $(this).attr('href').substring(17);
                 i = $(this).data('index');
                 localStorage.setItem('slide', i);
             } );
-
-            /**
-            //Alternative way of getting the slide id
-            // Attach click handler once
-            const $thumbs = $(once('slickThumbClick', '.gallery-thumb', context));
-            $thumbs.on('click', function () {
-                window.targetSlideIndex = $(this).data('index'); // use global or shared context
-            });
-            **/
 
             // Handle dialog open once
             const htmlOnce = once('slickDialogCreate', document.documentElement);
@@ -36,7 +37,6 @@
                     $('.ui-dialog').css('z-index','9999');
                     $('.ui-widget-overlay').css('background-color','#111');
                     $slick.slick('slickGoTo', i);
-
 
                     /**
                      * for reference
